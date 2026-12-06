@@ -13,8 +13,7 @@
     "docker-build": "docker build --build-arg PORT=80 -t cs4y .",
     "docker-build-apple-silicon": "docker build --build-arg PORT=80 --platform linux/amd64 -t cs4y .",
     "docker-dev": "npm run docker-build && docker run -d -p 3000:80 cs4y:latest",
-    "push-new-docker-image": "npm run docker-build-apple-silicon && docker tag cs4y us-west1-docker.pkg.dev/cost-sharing-for-ynab/cs4y/cs4y && docker push us-west1-docker.pkg.dev/cost-sharing-for-ynab/cs4y/cs4y",
-    "linter": "npx eslint ./ --ext .js,.jsx"
+    "push-new-docker-image": "npm run docker-build-apple-silicon && docker tag cs4y us-west1-docker.pkg.dev/cost-sharing-for-ynab/cs4y/cs4y && docker push us-west1-docker.pkg.dev/cost-sharing-for-ynab/cs4y/cs4y"
   },
   "repository": {
     "type": "git",
@@ -48,12 +47,6 @@
     "@types/react": "^19.1.9",
     "@types/react-dom": "^19.1.7",
     "@types/styled-components": "^5.1.34",
-    "eslint": "^8.57.1",
-    "eslint-config-airbnb": "^19.0.4",
-    "eslint-plugin-import": "^2.32.0",
-    "eslint-plugin-jsx-a11y": "^6.10.2",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^4.6.2",
     "ts-loader": "^9.5.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2",
