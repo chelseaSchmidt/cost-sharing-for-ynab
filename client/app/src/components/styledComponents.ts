@@ -21,7 +21,9 @@ export const SectionTile = styled.section`
   padding: 50px 75px;
   margin-bottom: 50px;
   border-radius: 3px;
-  box-shadow: 0 1px 2px 0 #999, 0 -1px 4px 1px #ddd;
+  box-shadow:
+    0 1px 2px 0 #999,
+    0 -1px 4px 1px #ddd;
   background-color: white;
 
   @media (max-width: ${breakpoints.mobile}) {

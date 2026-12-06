@@ -138,6 +138,6 @@ export const List = styled.ul<ListProps>`
     $shouldOpenUpward && $bottom !== null
       ? `bottom: 100%; max-height: calc(${$bottom}px - ${$topMargin}px);`
       : $top !== null
-      ? `top: 100%; max-height: calc(100vh - ${$top}px - ${$bottomMargin}px);`
-      : ''}
+        ? `top: 100%; max-height: calc(100vh - ${$top}px - ${$bottomMargin}px);`
+        : ''}
 `;

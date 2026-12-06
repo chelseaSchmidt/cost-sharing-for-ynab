@@ -71,11 +71,11 @@ export const LocalTooltip = styled(UnpositionedTooltip)<{ $tooltipState: Tooltip
           max-height: calc(${positions.bottom}px - ${TOOLTIP_MARGIN}px);
         `
       : isDefined(positions.top)
-      ? `
+        ? `
           top: 100%;
           max-height: calc(100vh - ${positions.top}px - ${TOOLTIP_MARGIN}px);
         `
-      : ''}
+        : ''}
 
   ${({ $tooltipState: { shouldOpenLeft, positions = {} } }) =>
     shouldOpenLeft && isDefined(positions.right)
@@ -85,11 +85,11 @@ export const LocalTooltip = styled(UnpositionedTooltip)<{ $tooltipState: Tooltip
           max-width: calc(${positions.right}px - ${TOOLTIP_MARGIN}px);
         `
       : isDefined(positions.left)
-      ? `
+        ? `
           left: 0;
           max-width: calc(100vw - ${positions.left}px - ${TOOLTIP_MARGIN}px);
         `
-      : ''}
+        : ''}
 `;
 
 export const PortaledTooltip = styled(UnpositionedTooltip)<{ $tooltipState: TooltipState }>`
@@ -102,11 +102,11 @@ export const PortaledTooltip = styled(UnpositionedTooltip)<{ $tooltipState: Tool
           max-height: calc(${positions.bottom}px - ${TOOLTIP_MARGIN}px);
         `
       : isDefined(positions.top)
-      ? `
+        ? `
           top: ${positions.top}px;
           max-height: calc(100vh - ${positions.top}px - ${TOOLTIP_MARGIN}px);
         `
-      : 'display: none;'}
+        : 'display: none;'}
 
   ${({ $tooltipState: { shouldOpenLeft, positions = {} } }) =>
     shouldOpenLeft && isDefined(positions.right)
@@ -115,9 +115,9 @@ export const PortaledTooltip = styled(UnpositionedTooltip)<{ $tooltipState: Tool
           max-width: calc(${positions.right}px - ${TOOLTIP_MARGIN}px);
         `
       : isDefined(positions.left)
-      ? `
+        ? `
           left: ${positions.left}px;
           max-width: calc(100vw - ${positions.left}px - ${TOOLTIP_MARGIN}px);
         `
-      : 'display: none;'}
+        : 'display: none;'}
 `;

@@ -47,8 +47,8 @@ export default function Link({
   const defaultProps = asButton
     ? { as: 'button', type: 'button' }
     : internal
-    ? {}
-    : { target: '_blank', rel: 'noreferrer' };
+      ? {}
+      : { target: '_blank', rel: 'noreferrer' };
 
   return <Hyperlink as={styledComponent} $theme={theme} {...defaultProps} {...props} />;
 }

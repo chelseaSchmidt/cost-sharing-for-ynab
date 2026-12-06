@@ -48,7 +48,6 @@ Please follow the `Develop` instructions below to get your local environment set
 
 - Node
 - npm
-- Prettier
 - Docker (if you're Chelsea)
 
 ### Run the app locally
