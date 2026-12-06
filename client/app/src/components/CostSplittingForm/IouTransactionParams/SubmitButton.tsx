@@ -37,8 +37,8 @@ function getTooltip(selectedIds: Set<string>, accountId: string): string {
   return !selectedIds.size && !accountId
     ? 'Please select an IOU account and at least one transaction to split'
     : !selectedIds.size
-    ? 'Please select at least one transaction to split'
-    : !accountId
-    ? 'Please select an IOU account'
-    : '';
+      ? 'Please select at least one transaction to split'
+      : !accountId
+        ? 'Please select an IOU account'
+        : '';
 }
