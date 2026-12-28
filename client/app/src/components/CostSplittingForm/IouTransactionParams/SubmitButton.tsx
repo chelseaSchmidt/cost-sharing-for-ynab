@@ -1,4 +1,5 @@
 import Button from '../../../../../shared/Button';
+import { FlexRowCenterAligned } from '../../../../../shared/styledComponents';
 import InfoIcon from '../../InfoIcon';
 import { SubmittingSpinner } from '../../styledComponents';
 
@@ -18,18 +19,18 @@ export default function SubmitButton({
   accountId,
 }: Props) {
   return (
-    <Button type="submit" onClick={submit} disabled={disabled}>
-      {submitting ? (
-        <SubmittingSpinner role="progressbar" aria-label="Submitting" />
-      ) : disabled ? (
-        <>
-          Split costs&nbsp;
-          <InfoIcon color="white" tooltipContent={getTooltip(selectedIds, accountId)} />
-        </>
-      ) : (
-        'Split Costs'
-      )}
-    </Button>
+    <FlexRowCenterAligned style={{ gap: 8 }}>
+      <Button type="submit" onClick={submit} disabled={disabled}>
+        {submitting ? (
+          <SubmittingSpinner role="progressbar" aria-label="Submitting" />
+        ) : disabled ? (
+          'Split costs'
+        ) : (
+          'Split Costs'
+        )}
+      </Button>
+      {disabled && !submitting && <InfoIcon tooltipContent={getTooltip(selectedIds, accountId)} />}
+    </FlexRowCenterAligned>
   );
 }
 

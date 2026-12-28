@@ -1,4 +1,4 @@
-import { ReactNode, useRef, useState } from 'react';
+import { ReactNode, useId, useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 import colors from '../../../../shared/colors';
 import { HEADER_MAX_HEIGHT } from '../../../../shared/Header';
@@ -12,6 +12,8 @@ interface Props {
   portaled?: boolean;
   children?: ReactNode;
 }
+
+const labels = { help: 'Help', info: 'Information', error: 'Error' };
 
 export default function InfoIcon({
   tooltipContent,
@@ -28,8 +30,19 @@ export default function InfoIcon({
   });
 
   const iconRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const tooltipId = useId();
+  const symbol = children || (theme === 'error' ? '!' : theme === 'info' ? 'i' : '?');
 
-  const closeTooltip = () => {
+  const closeTooltip = (nextFocus: EventTarget | null = null) => {
+    // Keep the tooltip open while its trigger or a Learn more link has focus.
+    if (
+      nextFocus instanceof Node &&
+      (iconRef.current?.contains(nextFocus) ||
+        document.getElementById(tooltipId)?.contains(nextFocus))
+    ) {
+      return;
+    }
     if (tooltipContent) setTooltipState((prev) => ({ ...prev, isOpen: false }));
   };
 
@@ -45,8 +58,17 @@ export default function InfoIcon({
       $theme={theme}
       $color={color}
       ref={iconRef}
+      onFocus={openTooltip}
+      onBlur={(e) => closeTooltip(e.relatedTarget)}
+      onKeyUp={(e) => {
+        if (e.key === 'Escape' && tooltipState.isOpen) {
+          e.stopPropagation();
+          triggerRef.current?.focus();
+          closeTooltip();
+        }
+      }}
       onMouseEnter={openTooltip}
-      onMouseLeave={closeTooltip}
+      onMouseLeave={() => closeTooltip(document.activeElement)}
       onClick={(e) => {
         if (tooltipContent) e.stopPropagation();
       }}
@@ -55,19 +77,35 @@ export default function InfoIcon({
         openTooltip();
       }}
     >
-      <IconSymbol>
-        {children || (theme === 'error' ? '!' : theme === 'info' ? 'i' : '?')}
-      </IconSymbol>
+      {tooltipContent ? (
+        <IconSymbol
+          ref={triggerRef}
+          type="button"
+          aria-label={labels[theme]}
+          aria-describedby={tooltipState.isOpen ? tooltipId : undefined}
+          onClick={openTooltip}
+        >
+          {symbol}
+        </IconSymbol>
+      ) : (
+        <IconSymbol as="span" aria-hidden="true">
+          {symbol}
+        </IconSymbol>
+      )}
 
       {tooltipState.isOpen &&
         tooltipContent &&
         (portaled ? (
           ReactDOM.createPortal(
-            <PortaledTooltip $tooltipState={tooltipState}>{tooltipContent}</PortaledTooltip>,
+            <PortaledTooltip id={tooltipId} $tooltipState={tooltipState}>
+              {tooltipContent}
+            </PortaledTooltip>,
             document.body,
           )
         ) : (
-          <LocalTooltip $tooltipState={tooltipState}>{tooltipContent}</LocalTooltip>
+          <LocalTooltip id={tooltipId} $tooltipState={tooltipState}>
+            {tooltipContent}
+          </LocalTooltip>
         ))}
     </Icon>
   );
