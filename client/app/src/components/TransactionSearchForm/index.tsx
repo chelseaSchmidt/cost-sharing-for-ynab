@@ -21,6 +21,7 @@ interface Props {
   setIouAccountId: (id: string) => void;
   dateRange: DateRange;
   setDateRange: (d: DateRange) => void;
+  dateError: DateError;
   handleInfoClick: () => void;
   onSubmit: () => void;
 }
@@ -36,11 +37,11 @@ export default function TransactionSearchForm({
   setIouAccountId,
   dateRange,
   setDateRange,
+  dateError,
   handleInfoClick,
   onSubmit,
 }: Props) {
   const [mode, setMode] = useState(Mode.STANDARD);
-  const [dateError, setDateError] = useState<DateError>(null);
 
   const isSubmitDisabled = !!dateError || !iouAccountId || !selectedAccounts.length;
 
@@ -74,12 +75,7 @@ export default function TransactionSearchForm({
 
       <IouAccountSelector accounts={accounts} setAccountId={setIouAccountId} />
 
-      <DateRangeSelector
-        dateRange={dateRange}
-        setDateRange={setDateRange}
-        dateError={dateError}
-        setDateError={setDateError}
-      />
+      <DateRangeSelector dateRange={dateRange} setDateRange={setDateRange} dateError={dateError} />
 
       <Button
         type="submit"

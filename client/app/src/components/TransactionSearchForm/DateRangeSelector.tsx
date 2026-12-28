@@ -1,11 +1,10 @@
-import { useEffect } from 'react';
 import { Moment } from 'moment';
 import styled from 'styled-components';
 import breakpoints from '../../../../shared/breakpoints';
 import DateSelector from '../DateSelector';
 import FieldSet from '../FieldSet';
 import { RowOrColumn } from '../styledComponents';
-import { convertDateToString, toDate } from '../utils/dateHelpers';
+import { getDateInputValue, toDate } from '../utils/dateHelpers';
 
 const MessagePositioner = styled.div`
   position: relative;
@@ -34,26 +33,9 @@ interface Props {
   dateRange: DateRange;
   setDateRange: (d: DateRange) => void;
   dateError: DateError;
-  setDateError: (error: DateError) => void;
 }
 
-export default function DateRangeSelector({
-  dateRange,
-  setDateRange,
-  dateError,
-  setDateError,
-}: Props) {
-  useEffect(
-    function validate() {
-      if (dateRange.end < dateRange.start) {
-        setDateError('End date must be after start date');
-      } else {
-        setDateError(null);
-      }
-    },
-    [dateRange.start, dateRange.end],
-  );
-
+export default function DateRangeSelector({ dateRange, setDateRange, dateError }: Props) {
   const inputStyle = {
     maxWidth: '200px',
     border: dateError ? '1px solid red' : undefined,
@@ -68,7 +50,7 @@ export default function DateRangeSelector({
         <DateSelector
           label="Start date:"
           id="transactions-start-date"
-          value={convertDateToString(dateRange.start)}
+          value={getDateInputValue(dateRange.start)}
           inputStyle={inputStyle}
           onChange={(value) => setDateRange({ ...dateRange, start: toDate(value) })}
         />
@@ -76,14 +58,14 @@ export default function DateRangeSelector({
         <DateSelector
           label="End date:"
           id="transactions-end-date"
-          value={convertDateToString(dateRange.end)}
+          value={getDateInputValue(dateRange.end)}
           inputStyle={inputStyle}
           onChange={(value) => setDateRange({ ...dateRange, end: toDate(value, false) })}
         />
       </RowOrColumn>
 
       <MessagePositioner>
-        <ErrorMessage>{dateError}</ErrorMessage>
+        <ErrorMessage aria-live="polite">{dateError}</ErrorMessage>
       </MessagePositioner>
     </FieldSet>
   );

@@ -30,7 +30,11 @@ import Modal from './Modal';
 import { LoadingSpinner } from './styledComponents';
 import TransactionSearchForm from './TransactionSearchForm';
 import cleanAndGroupTransactions from './utils/cleanAndGroupTransactions';
-import { getFirstDateOfLastMonth, getLastDateOfLastMonth } from './utils/dateHelpers';
+import {
+  getDateRangeError,
+  getFirstDateOfLastMonth,
+  getLastDateOfLastMonth,
+} from './utils/dateHelpers';
 import { hasMessage, hasResponseAndStatus } from './utils/general';
 import {
   getTransactionsSinceDate,
@@ -130,7 +134,11 @@ export default function App() {
     });
   };
 
+  const dateError = getDateRangeError(dateRange.start, dateRange.end);
+
   const handleTransactionSearch = async () => {
+    if (dateError) return;
+
     setAreTransactionsLoading(true);
     try {
       setTransactionGroups(
@@ -221,6 +229,7 @@ export default function App() {
               setIouAccountId={setIouAccountId}
               dateRange={dateRange}
               setDateRange={setDateRange}
+              dateError={dateError}
               onSubmit={handleTransactionSearch}
               handleInfoClick={handleInfoClick}
             />
