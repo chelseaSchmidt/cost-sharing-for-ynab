@@ -2,7 +2,11 @@ import styled from 'styled-components';
 import breakpoints from '../../../../../shared/breakpoints';
 import Button from '../../../../../shared/Button';
 import colors from '../../../../../shared/colors';
-import { FlexColumnAllCentered, FlexRow } from '../../../../../shared/styledComponents';
+import {
+  FlexColumnAllCentered,
+  FlexRow,
+  FlexRowCenterAligned,
+} from '../../../../../shared/styledComponents';
 import { MixedTransaction } from '../../../types';
 import Checkbox from '../../Checkbox';
 import InfoIcon from '../../InfoIcon';
@@ -13,28 +17,34 @@ import { toUsd } from '../../utils/general';
 
 const BORDER_RADIUS = '3px';
 
+const CardRow = styled(FlexRowCenterAligned)`
+  position: relative;
+  margin: 0 2px 7px 0;
+  gap: 5px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+`;
+
 const ContainerButton = styled(Button)<{ $isSelected?: boolean }>`
+  flex: 1;
+  min-width: 0;
   cursor: unset;
   text-align: unset;
   letter-spacing: unset;
   color: inherit;
   font-family: inherit;
 
-  position: relative;
   border: 1px solid ${colors.lightNeutralAccent};
   border-radius: ${BORDER_RADIUS};
   box-shadow: 0 1px 2px 0 ${colors.lightNeutralBg};
-  margin: 0 2px 7px 0;
   background: white;
 
   /* leaves space for sub-transaction info accent */
   padding: 5px 5px 5px 14px;
 
   ${({ $isSelected }) => ($isSelected ? `background: ${colors.primaryLight};` : '')}
-
-  &:last-child {
-    margin-bottom: 0;
-  }
 
   &:not([disabled]) {
     cursor: pointer;
@@ -129,12 +139,34 @@ export default function TransactionCard({ transaction, isFlagged, formControlPro
   } = transaction;
 
   return (
-    <ContainerButton
-      disabled={!formControlProps}
-      onClick={() => formControlProps?.toggleTransaction(transaction)}
-      $isSelected={formControlProps?.isSelected}
-      style={isSub ? { borderStyle: 'dashed', borderColor: colors.primaryMedium } : undefined}
-    >
+    <CardRow>
+      <ContainerButton
+        disabled={!formControlProps}
+        onClick={() => formControlProps?.toggleTransaction(transaction)}
+        $isSelected={formControlProps?.isSelected}
+        style={isSub ? { borderStyle: 'dashed', borderColor: colors.primaryMedium } : undefined}
+      >
+        {formControlProps && (
+          <Checkbox
+            id={`${transaction.id}-checkbox`}
+            label={`${transaction.id}`}
+            isLabelHidden
+            checked={formControlProps.isSelected}
+          />
+        )}
+
+        <Date>{stringToReadableDate(date)}</Date>
+
+        <Amount>{toUsd(amount)}</Amount>
+
+        <Details>
+          {[categoryName, payeeName].map((detail) => (
+            <FlexRow key={detail}>{detail}</FlexRow>
+          ))}
+
+          <AccountName>{accountName}</AccountName>
+        </Details>
+      </ContainerButton>
       {isSub && (
         <SubTransactionAccent>
           <InfoIcon color={colors.primary} tooltipContent="Part of a split transaction" portaled>
@@ -142,37 +174,9 @@ export default function TransactionCard({ transaction, isFlagged, formControlPro
           </InfoIcon>
         </SubTransactionAccent>
       )}
-
-      {formControlProps && (
-        <Checkbox
-          id={`${transaction.id}-checkbox`}
-          label={`${transaction.id}`}
-          isLabelHidden
-          checked={formControlProps.isSelected}
-        />
+      {isFlagged && (
+        <InfoIcon theme="error" tooltipContent="You did not mark this account as shared" portaled />
       )}
-
-      <Date>{stringToReadableDate(date)}</Date>
-
-      <Amount>{toUsd(amount)}</Amount>
-
-      <Details>
-        {[categoryName, payeeName].map((detail) => (
-          <FlexRow key={detail}>{detail}</FlexRow>
-        ))}
-
-        <AccountName>
-          {accountName}
-
-          {isFlagged && (
-            <InfoIcon
-              theme="error"
-              tooltipContent="You did not mark this account as shared"
-              portaled
-            />
-          )}
-        </AccountName>
-      </Details>
-    </ContainerButton>
+    </CardRow>
   );
 }

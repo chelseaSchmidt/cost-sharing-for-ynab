@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Button from '../../../../shared/Button';
+import { FlexRowCenterAligned } from '../../../../shared/styledComponents';
 import { TRANSACTION_SELECTION_FORM_ID } from '../../constants';
 import { Account, Mode, ParentCategory } from '../../types';
 import InfoIcon from '../InfoIcon';
@@ -81,24 +82,20 @@ export default function TransactionSearchForm({
         setDateError={setDateError}
       />
 
-      <Button
-        type="submit"
-        disabled={isSubmitDisabled}
-        onClick={(e) => {
-          e.preventDefault();
-          onSubmit();
-          document.getElementById(TRANSACTION_SELECTION_FORM_ID)?.scrollIntoView(true);
-        }}
-      >
-        {isSubmitDisabled ? (
-          <>
-            Find transactions&nbsp;
-            <InfoIcon color="white" tooltipContent="Fill out the fields above to enable" />
-          </>
-        ) : (
-          'Find transactions'
-        )}
-      </Button>
+      <FlexRowCenterAligned style={{ gap: 8 }}>
+        <Button
+          type="submit"
+          disabled={isSubmitDisabled}
+          onClick={(e) => {
+            e.preventDefault();
+            onSubmit();
+            document.getElementById(TRANSACTION_SELECTION_FORM_ID)?.scrollIntoView(true);
+          }}
+        >
+          Find transactions
+        </Button>
+        {isSubmitDisabled && <InfoIcon tooltipContent="Fill out the fields above to enable" />}
+      </FlexRowCenterAligned>
     </SectionTile>
   );
 }

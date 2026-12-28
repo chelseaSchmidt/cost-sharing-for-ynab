@@ -40,8 +40,18 @@ export const Icon = styled.div<{ $color: string; $theme: Theme }>`
   `}
 `;
 
-export const IconSymbol = styled.div`
+export const IconSymbol = styled.button`
+  all: unset;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  text-align: center;
   font-size: calc(var(--icon-size) - 2px);
+
+  &:focus-visible {
+    outline: 2px solid ${colors.buttonFocusOutline};
+    outline-offset: 2px;
+  }
 `;
 
 const UnpositionedTooltip = styled.div`
